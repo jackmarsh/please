@@ -5,7 +5,8 @@ go_test(
         "please_sandbox": "//tools/sandbox:please_sandbox",
     },
     labels = [
-        "localonly",
+        # Needs privileges the docker executor CI jobs cannot grant.
+        # These tests run "manually" on machine executors in .circleci/config.yml
         "manual",
     ],
     sandbox = False,
